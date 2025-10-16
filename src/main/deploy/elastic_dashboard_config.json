@@ -1,0 +1,362 @@
+{
+  "_comment": "Elastic Dashboard Layout for Vision System",
+  "_instructions": "Import this layout into Elastic or manually create tabs/widgets as described below",
+  
+  "tabs": {
+    "Main": {
+      "description": "Primary driver view - critical info only",
+      "widgets": [
+        {
+          "type": "Boolean Box",
+          "topic": "/SmartDashboard/Vision/HasTarget",
+          "title": "Target Lock",
+          "position": {"x": 0, "y": 0, "width": 2, "height": 2},
+          "properties": {
+            "colorWhenTrue": "green",
+            "colorWhenFalse": "red"
+          }
+        },
+        {
+          "type": "Boolean Box",
+          "topic": "/SmartDashboard/Vision/ValidPose",
+          "title": "Valid Pose",
+          "position": {"x": 2, "y": 0, "width": 2, "height": 2},
+          "properties": {
+            "colorWhenTrue": "green",
+            "colorWhenFalse": "red"
+          }
+        },
+        {
+          "type": "Boolean Box",
+          "topic": "/SmartDashboard/Vision/LaserValid",
+          "title": "Laser Valid",
+          "position": {"x": 4, "y": 0, "width": 2, "height": 2},
+          "properties": {
+            "colorWhenTrue": "green",
+            "colorWhenFalse": "red"
+          }
+        },
+        {
+          "type": "Number Bar",
+          "topic": "/SmartDashboard/Vision/TX",
+          "title": "Target X Angle",
+          "position": {"x": 0, "y": 2, "width": 3, "height": 2},
+          "properties": {
+            "min": -30,
+            "max": 30,
+            "center": 0,
+            "showText": true,
+            "unit": "°"
+          }
+        },
+        {
+          "type": "Number Bar",
+          "topic": "/SmartDashboard/Vision/TY",
+          "title": "Target Y Angle",
+          "position": {"x": 3, "y": 2, "width": 3, "height": 2},
+          "properties": {
+            "min": -25,
+            "max": 25,
+            "center": 0,
+            "showText": true,
+            "unit": "°"
+          }
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/LaserDist_m",
+          "title": "Distance (m)",
+          "position": {"x": 0, "y": 4, "width": 3, "height": 2},
+          "properties": {
+            "precision": 3,
+            "fontSize": 24
+          }
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/LaserDist_mm",
+          "title": "Distance (mm)",
+          "position": {"x": 3, "y": 4, "width": 3, "height": 2},
+          "properties": {
+            "precision": 0,
+            "fontSize": 24
+          }
+        },
+        {
+          "type": "Camera Stream",
+          "source": "http://limelight.local:5800",
+          "title": "Limelight",
+          "position": {"x": 6, "y": 0, "width": 6, "height": 6}
+        }
+      ]
+    },
+    
+    "Pose": {
+      "description": "Robot pose estimation details",
+      "widgets": [
+        {
+          "type": "Field",
+          "topic": "/SmartDashboard/Field",
+          "title": "Robot Position",
+          "position": {"x": 0, "y": 0, "width": 8, "height": 6},
+          "properties": {
+            "game": "2024 Crescendo"
+          }
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Pose/X",
+          "title": "Pose X",
+          "position": {"x": 8, "y": 0, "width": 2, "height": 1},
+          "properties": {
+            "precision": 3,
+            "unit": "m"
+          }
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Pose/Y",
+          "title": "Pose Y",
+          "position": {"x": 10, "y": 0, "width": 2, "height": 1},
+          "properties": {
+            "precision": 3,
+            "unit": "m"
+          }
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Pose/Rotation",
+          "title": "Rotation",
+          "position": {"x": 8, "y": 1, "width": 2, "height": 1},
+          "properties": {
+            "precision": 1,
+            "unit": "°"
+          }
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Pose/TagCount",
+          "title": "Tags Visible",
+          "position": {"x": 10, "y": 1, "width": 2, "height": 1},
+          "properties": {
+            "precision": 0
+          }
+        },
+        {
+          "type": "Graph",
+          "topic": "/SmartDashboard/Vision/Pose/TagCount",
+          "title": "Tag Count History",
+          "position": {"x": 8, "y": 2, "width": 4, "height": 2},
+          "properties": {
+            "visibleTime": 10
+          }
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Pose/Ambiguity",
+          "title": "Ambiguity",
+          "position": {"x": 8, "y": 4, "width": 2, "height": 1},
+          "properties": {
+            "precision": 3
+          }
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Pose/AvgDist",
+          "title": "Avg Tag Dist",
+          "position": {"x": 10, "y": 4, "width": 2, "height": 1},
+          "properties": {
+            "precision": 2,
+            "unit": "m"
+          }
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Pose/TagSpan",
+          "title": "Tag Span",
+          "position": {"x": 8, "y": 5, "width": 2, "height": 1},
+          "properties": {
+            "precision": 1,
+            "unit": "°"
+          }
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Pose/PrimaryID",
+          "title": "Primary Tag ID",
+          "position": {"x": 10, "y": 5, "width": 2, "height": 1},
+          "properties": {
+            "precision": 0
+          }
+        }
+      ]
+    },
+    
+    "Auto-Align": {
+      "description": "Auto-alignment monitoring",
+      "widgets": [
+        {
+          "type": "Boolean Box",
+          "topic": "/SmartDashboard/AutoAlign/IsAligned",
+          "title": "ALIGNED",
+          "position": {"x": 0, "y": 0, "width": 4, "height": 3},
+          "properties": {
+            "colorWhenTrue": "green",
+            "colorWhenFalse": "orange",
+            "fontSize": 32
+          }
+        },
+        {
+          "type": "Boolean Box",
+          "topic": "/SmartDashboard/AutoAlign/RotationDone",
+          "title": "Rotation Done",
+          "position": {"x": 4, "y": 0, "width": 2, "height": 1.5},
+          "properties": {
+            "colorWhenTrue": "green",
+            "colorWhenFalse": "red"
+          }
+        },
+        {
+          "type": "Boolean Box",
+          "topic": "/SmartDashboard/AutoAlign/DistanceDone",
+          "title": "Distance Done",
+          "position": {"x": 4, "y": 1.5, "width": 2, "height": 1.5},
+          "properties": {
+            "colorWhenTrue": "green",
+            "colorWhenFalse": "red"
+          }
+        },
+        {
+          "type": "Number Bar",
+          "topic": "/SmartDashboard/AutoAlign/RotationError",
+          "title": "Rotation Error",
+          "position": {"x": 0, "y": 3, "width": 6, "height": 2},
+          "properties": {
+            "min": -15,
+            "max": 15,
+            "center": 0,
+            "showText": true,
+            "unit": "°"
+          }
+        },
+        {
+          "type": "Number Bar",
+          "topic": "/SmartDashboard/AutoAlign/DistanceError",
+          "title": "Distance Error",
+          "position": {"x": 0, "y": 5, "width": 6, "height": 2},
+          "properties": {
+            "min": -0.5,
+            "max": 0.5,
+            "center": 0,
+            "showText": true,
+            "unit": "m"
+          }
+        },
+        {
+          "type": "Graph",
+          "topic": "/SmartDashboard/AutoAlign/RotationError",
+          "title": "Rotation Error Over Time",
+          "position": {"x": 6, "y": 0, "width": 6, "height": 3.5},
+          "properties": {
+            "visibleTime": 5
+          }
+        },
+        {
+          "type": "Graph",
+          "topic": "/SmartDashboard/AutoAlign/DistanceError",
+          "title": "Distance Error Over Time",
+          "position": {"x": 6, "y": 3.5, "width": 6, "height": 3.5},
+          "properties": {
+            "visibleTime": 5
+          }
+        }
+      ]
+    },
+    
+    "Debug": {
+      "description": "Detailed diagnostics and troubleshooting",
+      "widgets": [
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Debug/Pipeline",
+          "title": "Pipeline",
+          "position": {"x": 0, "y": 0, "width": 2, "height": 1}
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Debug/Latency_Pipeline",
+          "title": "Pipeline Latency",
+          "position": {"x": 2, "y": 0, "width": 2, "height": 1},
+          "properties": {
+            "precision": 1,
+            "unit": "ms"
+          }
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Debug/Latency_Capture",
+          "title": "Capture Latency",
+          "position": {"x": 4, "y": 0, "width": 2, "height": 1},
+          "properties": {
+            "precision": 1,
+            "unit": "ms"
+          }
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Debug/LaserStatus",
+          "title": "Laser Status",
+          "position": {"x": 0, "y": 1, "width": 3, "height": 1}
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Debug/LaserAmbient",
+          "title": "Laser Ambient",
+          "position": {"x": 3, "y": 1, "width": 2, "height": 1}
+        },
+        {
+          "type": "Text Display",
+          "topic": "/SmartDashboard/Vision/Debug/LaserTimeSince",
+          "title": "Time Since Laser",
+          "position": {"x": 5, "y": 1, "width": 2, "height": 1},
+          "properties": {
+            "precision": 3,
+            "unit": "s"
+          }
+        },
+        {
+          "type": "Graph",
+          "topic": "/SmartDashboard/Vision/Debug/Latency_Pipeline",
+          "title": "Latency History",
+          "position": {"x": 0, "y": 2, "width": 6, "height": 3},
+          "properties": {
+            "visibleTime": 30
+          }
+        },
+        {
+          "type": "Graph",
+          "topic": "/SmartDashboard/Vision/LaserDist_m",
+          "title": "Distance History",
+          "position": {"x": 6, "y": 2, "width": 6, "height": 3},
+          "properties": {
+            "visibleTime": 30
+          }
+        },
+        {
+          "type": "Camera Stream",
+          "source": "http://limelight.local:5800",
+          "title": "Limelight Raw",
+          "position": {"x": 0, "y": 5, "width": 6, "height": 4}
+        },
+        {
+          "type": "Text View",
+          "title": "All Vision Data",
+          "position": {"x": 6, "y": 5, "width": 6, "height": 4},
+          "properties": {
+            "topic": "/SmartDashboard/Vision"
+          }
+        }
+      ]
+    }
+  }
+}
